@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ipython-control"
+dynamic = ["version"]
+description = "A local stdio MCP server for persistent IPython kernels"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Florian Schäfer" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "ipython", "jupyter", "kernel", "stdio"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ipykernel>=6,<8",
+    "jupyter-client>=8,<9",
+    "mcp>=1.29,<2",
+]
+
+[project.scripts]
+ipython-control = "ipython_control.server:main"
+
+[project.urls]
+Homepage = "https://github.com/fschaefer/ipython-control"
+Repository = "https://github.com/fschaefer/ipython-control"
+Issues = "https://github.com/fschaefer/ipython-control/issues"
+
+[tool.hatch.version]
+path = "src/ipython_control/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ipython_control"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/scripts", "/tests/*.py", "/tests/release-check.sh", "/pyproject.toml", "/README.md", "/LICENSE"]
